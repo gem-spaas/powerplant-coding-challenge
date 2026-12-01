@@ -1,0 +1,7 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+example_payloads
+README.md

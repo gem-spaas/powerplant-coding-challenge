@@ -7,7 +7,10 @@ authors = [
     { name = "Alejandro de Cora", email = "alejandrodecora@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastapi>=0.165.2",
+    "uvicorn>=0.56.0",
+]
 
 [project.urls]
 Homepage = "https://github.com/adecora"
@@ -16,7 +19,14 @@ Certifications = "https://directory.databrickscertified.com/profile/8c1376db-115
 
 [project.scripts]
 powerplant = "powerplant:main"
+serve = "powerplant.server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+]

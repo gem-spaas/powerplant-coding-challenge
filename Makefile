@@ -23,3 +23,11 @@ serve:
 .PHONY: test
 test:
 	@uv run pytest -vv
+
+.PHONY: docker-build
+docker-build:
+	docker build -t powerplant .
+
+.PHONY: docker-run
+docker-run: docker-build
+	docker run --rm -p 8888:8888 powerplant

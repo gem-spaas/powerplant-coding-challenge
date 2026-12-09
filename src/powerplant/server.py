@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Annotated
 
 import uvicorn
-from fastapi import Body, FastAPI
+from fastapi import Body, FastAPI, HTTPException
 
 from .production_planner import ProductionPlanner
 from .schemas import ProductionPlanRequest, ProductionPlanResponse
@@ -23,7 +23,7 @@ def payload(payload: Annotated[ProductionPlanRequest, Body(openapi_examples=EXAM
     try:
         return production_planner.calculate_plan(payload)
     except ValueError as e:
-        return {"error": str(e)}
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 @app.get("/health", tags=["health"])

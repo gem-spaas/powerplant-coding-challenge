@@ -33,6 +33,22 @@ def test_powerplant_invalid_payload():
     assert response.status_code == 422
 
 
+def test_powerplant_invalid_plan():
+    payload = json.loads((EXAMPLES_DIR / "payload3.json").read_text())
+    for plant in payload["powerplants"]:
+        plant["pmin"] = 0
+        plant["pmax"] = 10
+
+    response = client.post(
+        "/productionplan",
+        json=payload,
+    )
+    assert response.status_code == 400
+    assert response.json() == {
+        "detail": "Not enough power available to meet the required load"
+    }
+
+
 def test_health():
     response = client.get("/health")
     assert response.status_code == 200

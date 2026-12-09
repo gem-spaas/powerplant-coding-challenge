@@ -18,7 +18,6 @@ Personal = "https://alejandrodecora.es/til"
 Certifications = "https://directory.databrickscertified.com/profile/8c1376db-1151-43a4-933d-1250fd0ff68f"
 
 [project.scripts]
-powerplant = "powerplant:main"
 serve = "powerplant.server:main"
 
 [build-system]

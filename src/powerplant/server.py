@@ -1,24 +1,29 @@
 import json
 from pathlib import Path
+from typing import Annotated
 
 import uvicorn
-from fastapi import FastAPI
-from fastapi.responses import JSONResponse
+from fastapi import Body, FastAPI
 
+from .production_planner import ProductionPlanner
 from .schemas import ProductionPlanRequest, ProductionPlanResponse
 
 app = FastAPI()
+production_planner = ProductionPlanner()
 
 EXAMPLES_DIR = Path(__file__).resolve().parents[2] / "example_payloads"
-print(EXAMPLES_DIR)
+EXAMPLES = {
+    path.stem: {"summary": path.stem, "value": json.loads(path.read_text())}
+    for path in EXAMPLES_DIR.glob("payload*.json")
+}
 
 
 @app.post("/productionplan", response_model=ProductionPlanResponse)
-def payload(payload: ProductionPlanRequest):
-    print("Received payload:", type(payload), payload)
-
-    mock_response = json.loads((EXAMPLES_DIR / "response3.json").read_text())
-    return mock_response
+def payload(payload: Annotated[ProductionPlanRequest, Body(openapi_examples=EXAMPLES)]):  # ty: ignore[invalid-argument-type]
+    try:
+        return production_planner.calculate_plan(payload)
+    except ValueError as e:
+        return {"error": str(e)}
 
 
 @app.get("/health", tags=["health"])

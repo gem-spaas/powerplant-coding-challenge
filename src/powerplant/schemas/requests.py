@@ -29,16 +29,3 @@ class ProductionPlanRequest(BaseModel):
     load: int
     fuels: Fuels
     powerplants: list[Powerplant]
-
-
-if __name__ == "__main__":
-    import sys
-    from pathlib import Path
-
-    filename = sys.argv[2] if len(sys.argv) > 2 else "payload1.json"
-
-    ROOT = Path(__file__).parent.parent.parent.parent
-    DATA_PATH = ROOT / "example_payloads" / filename
-    with open(DATA_PATH) as f:
-        data = f.read()
-    print(ProductionPlanRequest.model_validate_json(data))

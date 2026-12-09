@@ -1,0 +1,32 @@
+[project]
+name = "powerplant"
+version = "0.1.0"
+description = "Powerplant coding challenge"
+readme = "README.md"
+authors = [
+    { name = "Alejandro de Cora", email = "alejandrodecora@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.165.2",
+    "uvicorn>=0.56.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/adecora"
+Personal = "https://alejandrodecora.es/til"
+Certifications = "https://directory.databrickscertified.com/profile/8c1376db-1151-43a4-933d-1250fd0ff68f"
+
+[project.scripts]
+serve = "powerplant.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+]
